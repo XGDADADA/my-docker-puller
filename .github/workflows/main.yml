@@ -1,0 +1,23 @@
+name: Docker Save to Artifact
+
+on:
+  workflow_dispatch: # 允许手动点击按钮触发任务
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull Docker Image
+        run: |
+          docker pull csdnstar/nano-banana:latest
+
+      - name: Save Docker Image to Tar
+        run: |
+          docker save csdnstar/nano-banana:latest -o nano-banana.tar
+
+      - name: Upload Tar as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nano-banana-image # 下载后的文件名
+          path: nano-banana.tar
+          retention-days: 1 # 文件保留1天，下完即删
